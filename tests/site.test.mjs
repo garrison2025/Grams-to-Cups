@@ -489,3 +489,15 @@ test('each cup suggestion retains its own signed gram error, including less accu
  const threeHundred=suggestKitchenMeasures(300/120,{ingredient:flour});
  assert.ok(Math.abs(threeHundred.differenceGrams)<1e-8,'300g flour must not recommend 240g as the primary method');
 });
+
+import {robotsAllows,searchBots} from '../src/crawl-policy.mjs';
+test('search crawler rules respect specific groups, merged groups, longest paths and allow ties',()=>{
+ const robots='User-agent: *\nDisallow: /\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /private/\nUser-agent: OAI-SearchBot\nAllow: /private/public$\n';
+ assert.equal(robotsAllows(robots,'Googlebot','/'),false);
+ assert.equal(robotsAllows(robots,'OAI-SearchBot','/'),true);
+ assert.equal(robotsAllows(robots,'OAI-SearchBot','/private/hidden'),false);
+ assert.equal(robotsAllows(robots,'OAI-SearchBot','/private/public'),true);
+ assert.equal(robotsAllows(robots,'OAI-SearchBot','/private/public/extra'),false);
+ assert.equal(robotsAllows('User-agent: *\nDisallow: /a*\nAllow: /a*\n','bingbot','/abc'),true);
+ for(const bot of searchBots)assert.ok(robotsAllows('User-agent: *\nAllow: /\n',bot,'/cooking/'));
+});

@@ -67,6 +67,10 @@ for(const page of manifest.pages){
   type='numeric';
   const n=Number(numeric[1]),flour=foodById.get('all-purpose-flour');
   const answer=formatAmount(convertQuantity(n,'g','cup',{ingredient:flour}),3);
+  for(const id of ['all-purpose-flour','granulated-sugar','butter']){
+   const ref=foodById.get(id),cups=formatAmount(convertQuantity(n,'g','cup',{ingredient:ref}),3);
+   assert.ok(strip(html).includes(ref.name+': '+cups+' US cups'),'Above-fold summary missing distinct food answer '+id+' '+url);
+  }
   direct=html.includes(formatAmount(n,3)+' grams of All-purpose flour ≈ '+answer+' US cups');
   unit=html.includes(answer+' US cups');
   const metric=formatAmount(convertQuantity(n,'g','cup',{ingredient:flour,standard:'metric'}),3);

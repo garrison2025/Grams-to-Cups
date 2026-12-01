@@ -7,6 +7,7 @@
  */
 import assert from 'node:assert/strict';
 import {isIP} from 'node:net';
+import {robotsAllows,searchBots} from '../src/crawl-policy.mjs';
 
 const envUrl=(process.env.LIVE_SITE_URL||'').trim();
 const expected=(process.env.LIVE_EXPECT_INDEX||'').trim();
@@ -18,11 +19,11 @@ if(domain==='convertunits.cc'||domain.endsWith('.convertunits.cc'))
  throw new Error('This is not the independent Grams-to-Cups production hostname.');
 if(isIP(domain)||domain==='example.com'||domain.endsWith('.example')||domain.endsWith('.test')||domain.endsWith('.invalid')||domain.endsWith('.internal')||domain.endsWith('.local')||domain==='localhost')throw new Error('Cannot smoke-test an IP address, placeholder or local domain.');
 const approved=expected==='true';
-const fetchText=async pathname=>{
+const fetchText=async (pathname,userAgent='GramsAndCups-LiveReleaseCheck/1.0')=>{
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),12000);
  try{
-  const response=await fetch(origin+pathname,{redirect:'manual',signal:controller.signal,headers:{'user-agent':'GramsAndCups-LiveReleaseCheck/1.0'}});
+  const response=await fetch(origin+pathname,{redirect:'manual',signal:controller.signal,headers:{'user-agent':userAgent}});
   return {response,body:await response.text()};
  }finally{clearTimeout(timeout)}
 };
@@ -65,7 +66,7 @@ for(const item of ['/assets/app.js','/assets/core.mjs','/assets/ingredients.json
 }
 const {response:contactResponse,body:contactHtml}=await fetchText('/contact/');
 demand(contactResponse,200,'/contact/');
-assert.match(contactHtml,/href="mailto:contact@gramstocupscalculator\.com"/,'Public email contact link is missing');
+assert.ok(/href="mailto:contact@gramstocupscalculator\.com"/.test(contactHtml)||/data-cfemail=/.test(contactHtml),'Public email contact link is missing (Cloudflare may obfuscate it)');
 const {response:robotsResponse,body:robots}=await fetchText('/robots.txt');
 demand(robotsResponse,200,'/robots.txt');
 if(approved){
@@ -78,6 +79,35 @@ if(approved){
  assert.ok(locs.every(x=>x.startsWith(origin+'/')),'Sitemap contains a different hostname');
  assert.ok(!locs.some(x=>['/cooking/grams-to-cups/','/cooking/batch-converter/','/cooking/tablespoons-to-grams/','/cooking/ingredients/almond-flour/','/cooking/ingredients/water/'].some(y=>x.endsWith(y))||x.includes('1000-grams-to-cups')),'Noindex pages leaked into sitemap');
  checks.push('/sitemap.xml');
+ const {response:manifestResponse,body:manifestBody}=await fetchText('/site-manifest.json');
+ demand(manifestResponse,200,'/site-manifest.json');
+ const manifest=JSON.parse(manifestBody);
+ assert.equal(manifest.origin,origin);
+ assert.equal(manifest.publicIndex,true);
+ assert.equal(manifest.pages.length,81);
+ const candidates=manifest.pages.filter(p=>p.indexCandidate).map(p=>origin+p.url);
+ assert.deepEqual([...locs].sort(),[...candidates].sort(),'Sitemap and manifest disagree');
+ // Limit concurrency, no high-rate traffic or paid API.
+ for(let offset=0;offset<manifest.pages.length;offset+=4){
+  await Promise.all(manifest.pages.slice(offset,offset+4).map(p=>inspect(p.url,{indexed:p.indexCandidate})));
+ }
+ const crawlerReport=[];
+ for(const agent of searchBots){
+  const botRobots=await fetchText('/robots.txt',agent);
+  const allowed=botRobots.response.status===200&&manifest.pages.every(p=>robotsAllows(botRobots.body,agent,p.url));
+  const probes=[];
+  for(const route of ['/','/cooking/grams-to-cups/200-grams-to-cups/','/assets/app.js']){
+   const {response,body}=await fetchText(route,agent);
+   const html=!route.startsWith('/assets/');
+   const valid=response.status===200&&!response.headers.get('cf-mitigated')&&
+    (html?body.includes('<h1')&&readMeta(body,'robots')==='index,follow'&&body.includes('rel="canonical" href="'+origin+route+'"'):body.includes('renderCalculator'))&&
+    !(response.headers.get('x-robots-tag')||'').toLowerCase().includes('noindex');
+   probes.push({route,status:response.status,valid,robotsAllowed:robotsAllows(botRobots.body,agent,route)});
+  }
+  crawlerReport.push({agent,robotsStatus:botRobots.response.status,allowed,probes});
+ }
+ console.log('SEARCH CRAWLER UA PROBES (synthetic user agents, not verified crawler IPs)',JSON.stringify(crawlerReport));
+ assert.ok(crawlerReport.every(x=>x.allowed&&x.probes.every(p=>p.valid&&p.robotsAllowed)),'Search crawler access check failed. Check Cloudflare AI Crawl Control, WAF and managed robots.txt; a UA probe alone does not prove genuine crawler access.');
 }else{
  assert.ok(!robots.includes('Sitemap:'),'Unindexed preview should not advertise a sitemap');
  const {response}=await fetchText('/sitemap.xml');
