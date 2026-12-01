@@ -4,6 +4,7 @@
  * No network, database or new npm dependencies.
  */
 import assert from 'node:assert/strict';
+import {robotsAllows,searchBots} from '../src/crawl-policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -50,6 +51,11 @@ assert.match(headers,/https:\/\/grams-to-cups\.pages\.dev\/\*\s+X-Robots-Tag: no
 assert.match(headers,/https:\/\/:version\.grams-to-cups\.pages\.dev\/\*\s+X-Robots-Tag: noindex/,
  'Branch preview URLs must not be indexed');
 const robots=read('robots.txt');
+for(const agent of searchBots){
+ for(const route of ['/robots.txt','/assets/app.js','/assets/styles.css',...pages.map(p=>p.url)]){
+  assert.ok(robotsAllows(robots,agent,route),agent+' must be able to read '+route+' including noindex pages');
+ }
+}
 if(production)assert.ok(robots.includes('Sitemap: '+manifest.origin+'/sitemap.xml'));
 else assert.ok(!robots.includes('Sitemap:'),'No sitemap declaration in preview');
 

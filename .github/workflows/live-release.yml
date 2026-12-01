@@ -1,6 +1,14 @@
 name: Live Cloudflare Pages release verification
 
 on:
+  schedule:
+    - cron: '17 3 1 * *'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/live-smoke.mjs'
+      - 'src/crawl-policy.mjs'
+      - '.github/workflows/live-release.yml'
   workflow_dispatch:
     inputs:
       site_url:
@@ -31,5 +39,5 @@ jobs:
       - name: Check deployed HTTP responses, canonical host, sitemap and noindex
         run: npm run smoke:live
         env:
-          LIVE_SITE_URL: ${{ inputs.site_url }}
-          LIVE_EXPECT_INDEX: ${{ inputs.expected_indexing }}
+          LIVE_SITE_URL: ${{ inputs.site_url || 'https://gramstocupscalculator.com' }}
+          LIVE_EXPECT_INDEX: ${{ inputs.expected_indexing || 'true' }}

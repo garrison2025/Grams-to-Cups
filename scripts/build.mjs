@@ -368,7 +368,8 @@ function numberPage(n){
   return [food.name,f(exactCups)+' cups',
    measure?.instruction||'Use a kitchen scale',measureReferenceDifference(measure)];
  });
- const body=intro('How Many Cups Is '+n+' Grams?','The answer depends on the ingredient. Compare common baking foods using documented weights, then choose a different cup standard in the calculator.')+
+ const conciseAnswer=['all-purpose-flour','granulated-sugar','butter'].map(id=>{const food=byId.get(id);return food.name+': '+f(convertQuantity(n,'g','cup',{ingredient:food}))+' US cups';}).join('; ');
+ const body=intro('How Many Cups Is '+n+' Grams?','There is no universal grams-to-cups ratio. For '+n+' g, approximate recipe references give '+conciseAnswer+'. Choose the ingredient and cup standard below.')+
  '<section class="section"><div class="container content-grid"><div>'+answer.html+quickAnswerFor(n)+converterForm({amount:n,heading:n+' grams to cups'})+
  '<div class="panel mt-3"><h2>'+n+' grams: food-by-food comparison</h2><p>Compare the same '+n+' grams with '+data.length+' distinct ingredient weights. A cup of all-purpose flour weighs less than a cup of sugar, so the same mass takes up more space.</p>'+numberComparison(n)+
  '<p class="inline-note">Water in this comparison uses the recipe chart value of 227 g per US cup. It is not the physical-capacity estimate of about 1 g/mL. '+link('/cooking/ingredients/water/','Compare water methods')+'.</p>'+
@@ -588,7 +589,10 @@ for(const [src,dst] of [['public/styles.css','assets/styles.css'],['public/app.j
 const commonHeaders='/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n';
 const pagesDevNoindex='\nhttps://grams-to-cups.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.grams-to-cups.pages.dev/*\n  X-Robots-Tag: noindex\n';
 writeFile('_headers',commonHeaders+(publicIndex?'':'  X-Robots-Tag: noindex\n')+pagesDevNoindex);
-writeFile('robots.txt','User-agent: *\nAllow: /\n'+(publicIndex?'Sitemap: '+origin+'/sitemap.xml\n':''));
+// Search access is explicitly documented; training crawler preferences
+// are unchanged (wildcard allows them unless the hosting policy says otherwise).
+const robotsSearch=publicIndex?'\n# Search and answer-engine discovery\nUser-agent: Googlebot\nUser-agent: bingbot\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nAllow: /\n':'';
+writeFile('robots.txt','User-agent: *\nAllow: /\n'+robotsSearch+(publicIndex?'\nSitemap: '+origin+'/sitemap.xml\n':''));
 if(publicIndex)writeFile('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.filter(p=>p.indexCandidate).map(p=>'<url><loc>'+e(origin+p.url)+'</loc></url>').join('')+'</urlset>');
 writeFile('site-manifest.json',JSON.stringify({origin:origin||null,publicIndex,generatedAt:new Date().toISOString(),pages},null,2));
 if(pages.length!==81)throw Error('Expected 81 total pages including the standalone batch tool; found '+pages.length);
