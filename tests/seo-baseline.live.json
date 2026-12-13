@@ -1,0 +1,823 @@
+{
+  "kind": "seo-live",
+  "production": "https://gramstocupscalculator.com",
+  "status": "PASS",
+  "scope": "Core-field projection of completed existing production smoke audit; all 62 approved URLs; title, H1, description and schema fingerprint omitted; deployment revision not established; not actual indexing.",
+  "provenance": {
+    "source_run": 49078793820,
+    "artifact_id": 16660723622,
+    "entry": "seo-live.json",
+    "source_sha256": "0d3d24bed292a3d8f9a2335b6c35b5b6f2a2e8422c22e21cb81beefb59f25cae",
+    "source_git_blob": "40772661f7ae2d293ef3538a7bd94f66340b21d9",
+    "workflow_checkout_commit": "f515589992dc80723631b530d416802c4e12f150",
+    "workflow_conclusion": "success"
+  },
+  "pages": [
+    {
+      "route": "/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/",
+      "canonical": [
+        "https://gramstocupscalculator.com/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/about/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/about/",
+      "canonical": [
+        "https://gramstocupscalculator.com/about/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/contact/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/contact/",
+      "canonical": [
+        "https://gramstocupscalculator.com/contact/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/charts/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/charts/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/charts/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/charts/flour/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/charts/flour/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/charts/flour/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/charts/sugar/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/charts/sugar/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/charts/sugar/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/cups-to-grams/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/cups-to-grams/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/cups-to-grams/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/cups-to-tablespoons/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/cups-to-tablespoons/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/cups-to-tablespoons/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/100-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/100-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/100-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/125-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/125-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/125-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/150-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/150-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/150-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/180-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/180-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/180-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/200-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/200-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/200-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/225-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/225-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/225-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/25-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/25-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/25-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/250-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/250-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/250-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/30-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/30-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/30-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/300-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/300-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/300-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/350-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/350-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/350-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/400-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/400-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/400-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/450-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/450-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/450-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/50-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/50-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/50-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/500-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/500-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/500-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/60-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/60-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/60-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/600-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/600-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/600-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/75-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/75-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/75-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/750-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/750-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/750-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-cups/80-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-cups/80-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-cups/80-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/grams-to-tablespoons/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/grams-to-tablespoons/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/grams-to-tablespoons/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/guides/cup-sizes/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/guides/cup-sizes/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/guides/cup-sizes/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/guides/measuring-odd-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/guides/measuring-odd-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/guides/measuring-odd-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/half-a-measurement/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/half-a-measurement/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/half-a-measurement/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/100-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/100-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/100-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/125-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/125-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/125-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/150-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/150-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/150-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/200-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/200-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/200-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/250-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/250-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/250-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/300-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/300-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/300-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/400-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/400-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/400-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/all-purpose-flour/500-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/500-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/all-purpose-flour/500-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/brown-sugar-packed/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/brown-sugar-packed/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/brown-sugar-packed/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/butter/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/butter/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/butter/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/coconut-oil/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/coconut-oil/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/coconut-oil/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/cream-cheese/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/cream-cheese/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/cream-cheese/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/granulated-sugar/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/granulated-sugar/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/granulated-sugar/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/granulated-sugar/100-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/granulated-sugar/100-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/granulated-sugar/100-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/granulated-sugar/200-grams-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/granulated-sugar/200-grams-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/granulated-sugar/200-grams-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/honey/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/honey/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/honey/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/long-grain-rice-dry/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/long-grain-rice-dry/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/long-grain-rice-dry/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/milk-fresh/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/milk-fresh/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/milk-fresh/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/powdered-sugar-unsifted/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/powdered-sugar-unsifted/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/powdered-sugar-unsifted/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/rolled-oats/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/rolled-oats/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/rolled-oats/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/sour-cream/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/sour-cream/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/sour-cream/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ingredients/vegetable-oil/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ingredients/vegetable-oil/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ingredients/vegetable-oil/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ml-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ml-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ml-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/ml-to-tablespoons/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/ml-to-tablespoons/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/ml-to-tablespoons/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/sources-and-methods/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/sources-and-methods/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/sources-and-methods/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/tablespoons-to-cups/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/tablespoons-to-cups/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/tablespoons-to-cups/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/tablespoons-to-ml/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/cooking/tablespoons-to-ml/",
+      "canonical": [
+        "https://gramstocupscalculator.com/cooking/tablespoons-to-ml/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 3,
+      "sitemap_listed": true
+    },
+    {
+      "route": "/privacy/",
+      "http_status": 200,
+      "final_url": "https://gramstocupscalculator.com/privacy/",
+      "canonical": [
+        "https://gramstocupscalculator.com/privacy/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "schema_count": 2,
+      "sitemap_listed": true
+    }
+  ]
+}
