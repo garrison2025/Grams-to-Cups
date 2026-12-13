@@ -6,6 +6,8 @@
  * Does not submit Search Console, change DNS or deploy.
  */
 import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {pageEvidence,liveEvidence} from './seo-live-evidence.mjs';
 import {isIP} from 'node:net';
 import {robotsAllows,searchBots} from '../src/crawl-policy.mjs';
 
@@ -32,7 +34,7 @@ const demand=(response,expectedStatus,where)=>{
  if(response.status===200)assert.ok((response.headers.get('content-type')||'').length>0,'Missing content type on '+where);
 };
 const readMeta=(html,name)=>html.match(new RegExp('<meta name="'+name+'" content="([^"]+)"'))?.[1]||'';
-const checks=[];
+const checks=[],seoPages=new Map();let seoLocations=[];
 async function inspect(pathname,{indexed=null}={}){
  const {response,body}=await fetchText(pathname);
  demand(response,200,pathname);
@@ -47,6 +49,7 @@ async function inspect(pathname,{indexed=null}={}){
  if(approved)assert.ok(!xRobots.includes('noindex'),'Response headers silently noindex the production site');
  else assert.ok(xRobots.includes('noindex'),'Preview should have X-Robots-Tag: noindex (Cloudflare Pages _headers)');
  assert.equal((response.headers.get('x-content-type-options')||'').toLowerCase(),'nosniff','Expected nosniff header on '+pathname);
+ if(approved&&shouldIndex&&origin==='https://gramstocupscalculator.com')seoPages.set(pathname,pageEvidence(pathname,response,body));
  checks.push(pathname);
 }
 await inspect('/');
@@ -87,6 +90,7 @@ if(approved){
  assert.equal(manifest.pages.length,81);
  const candidates=manifest.pages.filter(p=>p.indexCandidate).map(p=>origin+p.url);
  assert.deepEqual([...locs].sort(),[...candidates].sort(),'Sitemap and manifest disagree');
+ seoLocations=locs;
  // Limit concurrency, no high-rate traffic or paid API.
  for(let offset=0;offset<manifest.pages.length;offset+=4){
   await Promise.all(manifest.pages.slice(offset,offset+4).map(p=>inspect(p.url,{indexed:p.indexCandidate})));
@@ -117,3 +121,8 @@ const {response:missing}=await fetchText('/_grams_cups_nonexistent_404_probe_202
 assert.equal(missing.status,404,'Unknown routes must return HTTP 404, not soft-404 HTTP 200');
 checks.push('404 response');
 console.log('LIVE SMOKE PASSED',JSON.stringify({origin,mode:approved?'approved production':'private preview',checks}));
+
+// Only the completed original smoke check can produce a candidate live baseline.
+if(approved&&origin==='https://gramstocupscalculator.com'){
+ try{await mkdir('qa-seo-drift',{recursive:true});await writeFile('qa-seo-drift/seo-live.json',JSON.stringify(liveEvidence(origin,seoPages,seoLocations),null,2)+'\n');}catch(e){console.warn('SEO evidence NOT_RUN: '+e.message);}
+}

@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify SEO evidence adapter fixtures
+        run: node --test tests/seo-live-evidence.test.mjs
       - name: Test preview noindex build
         run: npm run build
       - name: Ensure CI alone never permits placeholder production domains
