@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/live-smoke.mjs'
+      - 'scripts/seo-live-evidence.mjs'
+      - 'tools/seo_drift.py'
+      - 'tests/seo-baseline.live.json'
       - 'src/crawl-policy.mjs'
       - '.github/workflows/live-release.yml'
   workflow_dispatch:
@@ -41,3 +44,19 @@ jobs:
         env:
           LIVE_SITE_URL: ${{ inputs.site_url || 'https://gramstocupscalculator.com' }}
           LIVE_EXPECT_INDEX: ${{ inputs.expected_indexing || 'true' }}
+      - name: Compare accepted SEO evidence (advisory)
+        if: always()
+        run: |
+          if [ -f tests/seo-baseline.live.json ] && [ -f qa-seo-drift/seo-live.json ]; then
+            python3 tools/seo_drift.py --baseline tests/seo-baseline.live.json --current qa-seo-drift/seo-live.json --output qa-seo-drift/seo-drift.json || echo '::warning::SEO drift comparison unavailable'
+          else
+            echo 'SEO drift NOT_RUN: no accepted baseline or current evidence'
+          fi
+      - name: Retain SEO evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grams-to-cups-live-seo-evidence
+          path: qa-seo-drift/
+          retention-days: 14
+          if-no-files-found: ignore

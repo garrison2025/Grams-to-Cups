@@ -1,0 +1,3 @@
+# Shared live SEO Drift adoption — 2026-12-13
+
+Reuse the existing monthly/manual live smoke audit and its complete 62-approved-route observations, sitemap and manifest agreement. Only completed production smoke audits on the official host can produce candidate live baseline evidence. Held/noindex routes and fixture/preview hosts remain excluded. The existing job compares an explicitly accepted baseline at tests/seo-baseline.live.json with the unchanged Starter comparator at 6c2417bf5dc6facda0741da51ed9e6a694008887. No extra HTTP requests, schedule, release gate, formula, ingredient data, publication policy or product change. The smoke audit does not establish an exact deployment commit; actual indexing and verified bot access remain separate. No baseline is supplied.
