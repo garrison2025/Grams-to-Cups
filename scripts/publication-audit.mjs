@@ -25,7 +25,8 @@ const warnings=[];
 assert.equal(pages.length,81,'Expected 81 generated pages');
 assert.ok(get('/').includes('contact@gramstocupscalculator.com'),'Missing published contact identity in site footer');
 assert.match(get('/contact/'),/href="mailto:contact@gramstocupscalculator\.com"/,'Contact page must expose a working mailto link');
-assert.equal(eligibility.length,62,'Expected 62 index-approved candidates');
+assert.equal(eligibility.length,80,'Expected 80 index-approved candidates');
+assert.deepEqual(pages.filter(p=>!p.indexCandidate).map(p=>p.url),['/cooking/grams-to-cups/']);
 if(production){
  assert.match(manifest.origin,/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i);
  const hostname=new URL(manifest.origin).hostname.toLowerCase();

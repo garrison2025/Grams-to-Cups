@@ -39,9 +39,9 @@ const volumeSource='https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircula
 const contactEmail='contact@gramstocupscalculator.com';
 const numberValues=[25,30,50,60,75,80,100,125,150,180,200,225,250,300,350,400,450,500,600,750,1000];
 // Same search intent as the homepage: keep the tool usable but direct internal SEO links to /.
-const noIndexCandidatePaths=new Set(['/cooking/grams-to-cups/','/cooking/grams-to-cups/1000-grams-to-cups/','/cooking/cups-to-fluid-ounces/','/cooking/fluid-ounces-to-cups/','/cooking/recipe-scaler/','/cooking/ingredients/whole-wheat-flour/','/cooking/ingredients/coconut-flour/','/cooking/ingredients/gluten-free-flour/','/cooking/ingredients/brown-rice-cooked/','/cooking/ingredients/maple-syrup/','/cooking/ingredients/olive-oil/','/cooking/ingredients/cornstarch/','/cooking/ingredients/pumpkin-puree/','/cooking/ingredients/walnuts-chopped/','/cooking/guides/measuring-flour/','/cooking/batch-converter/']);
+const noIndexCandidatePaths=new Set(['/cooking/grams-to-cups/']);
 // Source-grounded editorial decisions for the independent Grams-to-Cups site.
-// These do NOT alter features: weak SEO targets remain usable but are excluded from indexing.
+// Difficulty and partial keyword evidence are prioritization signals, not index gates.
 const editorialDecisionSource=JSON.parse(fs.readFileSync(path.join(root,'research/seo-21-editorial-decisions.json'),'utf8'));
 if(editorialDecisionSource.decisions.length!==21||new Set(editorialDecisionSource.decisions.map(x=>x.url)).size!==21)throw Error('All 21 editorial URL decisions must be complete and unique.');
 for(const row of editorialDecisionSource.decisions){
@@ -396,13 +396,14 @@ function ingredientPage(i){
  ['1 metric cup',f(convertQuantity(1,'cup','g',{ingredient:i,standard:'metric'}))+' g','250 g'],
  ['100 g water',f(convertQuantity(100,'g','cup',{ingredient:i}))+' US cups',f(convertQuantity(100,'g','cup',{ingredient:i,waterMode:'capacity'}))+' US cups']])+
  '<p>Select the appropriate <strong>Water measurement method</strong> below. The recipe value is from '+link(i.sourceUrl,'the King Arthur Baking chart')+'; the ~1 g/mL capacity approximation is not from that published recipe chart.</p></div>':'';
+ const almondContext=i.id==='almond-flour'?'<p class="inline-note">The published chart lists both almond flour and toasted almond flour at 96 g per US cup, and almond meal at 84 g per US cup. This calculator specifically uses toasted almond flour; use your own recipe weight if it differs. '+link(i.sourceUrl,'Compare the original entries')+'.</p>':'';
  const body=intro(i.name+': Grams to Cups','Use the correct '+i.state+' reference. This weight belongs to the measuring method shown below; packed, sifted, dry and cooked ingredients are not interchangeable.')+
  '<section class="section"><div class="container content-grid"><div>'+
  '<div class="facts"><div class="fact"><strong>'+e(f(convertQuantity(1,'cup','g',{ingredient:i})))+' g</strong><span>per US cup'+(i.id==='water'?' · recipe chart':'')+'</span></div><div class="fact"><strong>'+e(f(preview))+' cups</strong><span>per 100 grams'+(i.id==='water'?' · recipe chart':'')+'</span></div><div class="fact"><strong>'+e(i.method)+'</strong><span>measurement method</span></div></div>'+
  '<div class="panel mt-3"><h2>How many grams are in one US cup of '+e(i.name.toLowerCase())+'?</h2>'+
  '<p>One US cup of '+e(i.name.toLowerCase())+' is approximately <strong>'+e(f(convertQuantity(1,'cup','g',{ingredient:i})))+' grams</strong> using the cited '+e(i.referenceGrams)+' g per '+e(i.referenceAmount)+' '+(i.referenceUnit==='cup'?'US cup':'US tablespoon')+' reference. Conversely, 100 grams is about <strong>'+e(f(preview))+' US cups</strong>. This estimate applies to '+e(i.state)+' measured by '+e(i.method)+', not to every preparation or brand. Source: '+link(i.sourceUrl,i.sourceName)+'.</p>'+
  '<p class="ingredient-evidence" data-ingredient-evidence><strong>For a metric cup:</strong> 100 g ≈ '+e(f(convertQuantity(100,'g','cup',{ingredient:i,standard:'metric'})))+' metric cups, while 1 metric cup ≈ '+e(f(convertQuantity(1,'cup','g',{ingredient:i,standard:'metric'})))+' g. These values scale the same published recipe reference from a '+e(f(US_CUP_ML))+' mL US cup to a 250 mL metric cup; they are not separate measurements. '+link('/cooking/guides/cup-sizes/','Compare cup standards')+'.</p></div>'+
- waterPanel+'<div class="mt-3">'+converterForm({amount:100,ingredient:i.id,heading:i.name+' conversion'})+'</div>'+
+ waterPanel+almondContext+'<div class="mt-3">'+converterForm({amount:100,ingredient:i.id,heading:i.name+' conversion'})+'</div>'+
  '<div class="panel mt-3"><h2>'+e(i.name)+' conversion chart</h2><p>These quantities are calculated from '+e(i.referenceGrams)+' g per '+e(i.referenceAmount)+' '+e(i.referenceUnit)+'. '+e(i.note)+'</p>'+
  table(['Grams','US cups','Metric cups'],values.map(n=>[n+' g',f(convertQuantity(n,'g','cup',{ingredient:i,standard:'us'})),f(convertQuantity(n,'g','cup',{ingredient:i,standard:'metric'}))]))+
  '<h2>'+e(i.name)+': cups to grams</h2><p>For weighing a recipe rather than filling cups, use this reverse chart. The numbers assume the same food state, measuring technique, and US cup standard as the published reference. A metric cup (250 mL) uses a different quantity.</p>'+ 
@@ -412,7 +413,7 @@ function ingredientPage(i){
  '<p class="source-chip">Original published entry: <strong>'+e(i.sourceEntry)+'</strong> · '+link(i.sourceUrl,i.sourceName)+' · reference checked '+e(i.reviewedAt)+'. These cooking reference weights are approximate.</p></div></div>'+
  '<aside class="panel side-panel"><h3>Measurement context</h3><p><b>Food state:</b> '+e(i.state)+'</p><p><b>Method:</b> '+e(i.method)+'</p><p>'+e(i.note)+'</p><div class="inline-note">For repeatable baking, follow the weight written in your recipe and use a scale if available.</div>'+link('/cooking/sources-and-methods/','About the data')+'</aside></div></section>'+
  section('Related ingredients','Compare volume with foods that have different weights per cup.',grid(ingredientList.filter(x=>x[0]!=='/cooking/ingredients/'+i.id+'/').slice(0,6)),true);
- doc({url:'/cooking/ingredients/'+i.id+'/',title:i.name+' Grams to Cups & Weight Chart',description:'One US cup of '+i.name.toLowerCase()+' weighs about '+f(convertQuantity(1,'cup','g',{ingredient:i}))+' g. Convert grams and US or metric cups with a cited weight chart.',body,bread:[['Cooking','/cooking/'],[i.name,null]],kind:'WebApplication'});
+ doc({url:'/cooking/ingredients/'+i.id+'/',title:i.name+' Grams to Cups & Weight Chart',description:i.id==='water'?'Convert water grams to US or metric cups. Compare the 227 g recipe-chart reference with about 236.6 g per US cup by physical capacity.':i.id==='almond-flour'?'Convert toasted almond flour using 96 g per US cup. Compare ordinary almond flour and almond meal references with a cited weight chart.':'One US cup of '+i.name.toLowerCase()+' weighs about '+f(convertQuantity(1,'cup','g',{ingredient:i}))+' g. Convert grams and US or metric cups with a cited weight chart.',body,bread:[['Cooking','/cooking/'],[i.name,null]],kind:'WebApplication'});
 }
 function ingredientNumberPage(i,n){
  const result=answerFor(n,i.id),cups=result.cups;
@@ -474,6 +475,7 @@ function guidePage(slug){
  ['Distinguish weight from volume','Even when two recipes both ask for 1/2 cup, the grams differ for flour, packed brown sugar, and butter. Select the ingredient before converting to mass.']]}
  };
  const g=guides[slug],content='<div class="panel">'+g.parts.map((p,i)=>'<section><h2>'+(i+1)+'. '+e(p[0])+'</h2><p>'+e(p[1])+'</p></section>').join('')+
+ (slug==='measuring-flour'?'<p>See '+link('https://www.kingarthurbaking.com/videos/baking-skills/how-to-measure-flour','King Arthur Baking’s flour measuring demonstration')+' and '+link(source,'published ingredient weights')+'. For 120 g of all-purpose flour, use a scale or one gently filled, leveled US cup. For other flours, check the '+link('/cooking/charts/flour/','flour conversion chart')+'.</p>':'')+
  '<div class="inline-note">Reference values: '+link('/cooking/sources-and-methods/','our source and measurement policy')+'. Kitchen measurements are approximate for compressible ingredients.</div></div>';
  const body=intro(g.title,g.desc)+'<section class="section"><div class="container content-grid"><div>'+content+'</div><aside class="panel side-panel"><h3>Helpful tools</h3>'+link('/cooking/grams-to-cups/','Grams to cups')+link('/cooking/charts/','Print a chart')+link('/cooking/recipe-scaler/','Recipe scaler')+'</aside></div></section>';
  doc({url:'/cooking/guides/'+slug+'/',title:g.title,description:g.desc,body,bread:[['Cooking','/cooking/'],[g.title,null]]});
@@ -499,6 +501,7 @@ function batchPage(){
  '<p class="source-chip">Ingredient weights from '+link(source,'King Arthur Baking’s ingredient weight chart')+'. Original lines are preserved if an ingredient or unit cannot be safely identified. Your text stays in your browser.</p>'+
  '</form></div>'+
  '<div class="panel mt-3"><h2>How the batch converter protects accuracy</h2>'+
+ '<p><strong>Example:</strong> 120 g all-purpose flour converts to 1 US cup; 198 g granulated sugar also converts to 1 US cup using their different published weights. A line such as 200 g flour needs an explicit flour selection before conversion.</p>'+
  '<p>Every mass-to-volume result depends on the exact ingredient and its original published reference weight. Packed brown sugar differs from loose brown sugar; sifted sugar differs from unsifted. Ambiguous names are flagged instead of silently converted.</p>'+
  '<p>The tool supports fractional quantities, grams, ounces, US cups, metric cups, teaspoons, tablespoons and milliliters. Explicit input cup labels take precedence over the selected result cup standard, so a US cup pasted into a metric conversion is not silently treated as 250 mL. Unqualified cups use the selected standard. Each row is processed locally; export converted lines and any review warnings for your recipe notes.</p>'+
  '<div class="inline-note">This is a measurement assistant, not recipe rewriting. Keep ingredient temperature, packaging and the original cooking instructions in mind when substituting volume for weight.</div></div></div>'+
@@ -509,7 +512,7 @@ function batchPage(){
  link('/cooking/charts/','Print food weight chart')+
  link('/cooking/sources-and-methods/','Data and measurement methods')+
  '<div class="inline-note">For best accuracy, write explicit names such as “all-purpose flour” and “packed brown sugar.”</div></aside></div></section>';
- doc({url:'/cooking/batch-converter/',title:'Batch Ingredient Converter — Cups, Grams & Recipe Lists',description:'Paste an ingredient list and convert supported foods to cups or grams with exact fraction support, warnings for ambiguous items and a local CSV export.',body,bread:[['Cooking','/cooking/'],['Batch ingredient converter',null]],kind:'WebApplication',index:false});
+ doc({url:'/cooking/batch-converter/',title:'Batch Ingredient Converter — Cups, Grams & Recipe Lists',description:'Paste an ingredient list and convert supported foods to cups or grams with exact fraction support, warnings for ambiguous items and a local CSV export.',body,bread:[['Cooking','/cooking/'],['Batch ingredient converter',null]],kind:'WebApplication'});
 }
 
 function recipePage(){

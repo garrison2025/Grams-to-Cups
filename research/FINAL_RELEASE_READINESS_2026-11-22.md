@@ -1,5 +1,7 @@
 # Grams-to-Cups — Independent Site Final Release Acceptance
 
+> Historical November 22 evidence. The publication counts and noindex decisions below are superseded by the [December 16 index eligibility re-review](INDEX_ELIGIBILITY_2026-12-16.md).
+
 **Project scope:** `garrison2025/Grams-to-Cups` is an independent website. Its production domain is **not confirmed**. The archived integration plan does not authorize using another project's domain. Production publication is deliberately blocked until the correct real hostname is supplied and verified.
 
 This document records **what is checked in code**, what source-limited editorial decisions are complete, and what can only be tested on a real deployment. No placeholder URL should be treated as a production website.

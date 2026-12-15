@@ -98,7 +98,7 @@ for(const page of manifest.pages){
  pageReport.push([page.url,page.indexCandidate?'yes':'no',group?.rows||0,group?.unique.size||0,group?.lowKdRows||0,group?.trafficSampleSum||0,best?.kw||'',best?.vol??'',best?.kd??'',best?.competitor||'',!page.indexCandidate?'noindex_tool_or_unverified_page':group?'has_provisional_keyword_evidence':'no_sample_mapping_do_not_infer_zero_demand']);
 }
 assert.equal(stats.records,2300);
-assert.equal(stats.indexCandidates,62,'Editorial production index decisions unexpectedly changed');
+assert.equal(stats.indexCandidates,80,'Editorial production index decisions unexpectedly changed');
 const targetUrl=pageReport.find(x=>x[0]==='/');
 assert.ok(targetUrl&&targetUrl[2]>0,'Core keyword must link to homepage');
 assert.ok(!index.get('/cooking/grams-to-cups/').indexCandidate,'Duplicate core converter URL must remain noindex');
@@ -115,9 +115,8 @@ for(const page of manifest.pages.filter(p=>/^\/cooking\/grams-to-cups\/\d+-grams
  const traffic=matched.reduce((sum,row)=>sum+(num(val(row,'estimated_us_keyword_traffic'))||0),0);
  const unique=new Set(matched.map(row=>val(row,'keyword').toLowerCase().trim())).size;
  assert.ok(matched.length>0,'Numeric page has no directly observed competitor keyword: '+page.url);
- const decision=minKd!==null&&minKd<=29?'observed_low_kd_candidate':'observed_but_not_low_kd_keep_unindexed';
- if(decision==='observed_but_not_low_kd_keep_unindexed')assert.equal(page.indexCandidate,false,'Unverified high-KD numeric page cannot auto-index: '+page.url);
- else assert.equal(page.indexCandidate,true,'Observed low-KD numeric route should be eligible: '+page.url);
+ const decision=minKd!==null&&minKd<=29?'observed_low_kd_priority':'observed_higher_kd_lower_priority';
+ assert.equal(page.indexCandidate,true,'Reviewed numeric page should be eligible independent of difficulty: '+page.url);
  const strongest=matched.slice().sort((a,b)=>(num(val(b,'estimated_us_keyword_traffic'))||0)-(num(val(a,'estimated_us_keyword_traffic'))||0))[0];
  numericReport.push([amount,page.url,matched.length,unique,minKd??'',traffic,page.indexCandidate?'yes':'no',decision,val(strongest,'keyword')]);
 }
@@ -193,7 +192,7 @@ fs.writeFileSync(path.join(out,'seo-ingredient-intent.csv'),'\ufeff'+quotedRows(
 fs.writeFileSync(path.join(out,'seo-summary.json'),JSON.stringify({...stats,mappedPageCount:grouped.size,pagesMissingMapping:pageReport.slice(1).filter(x=>x[1]==='yes'&&Number(x[2])===0).length,secondaryFoodPagesObserved:secondaryFoodCount,pagesMissingBothPrimaryAndSecondary:pageReport.slice(1).filter(x=>x[1]==='yes'&&Number(x[2])===0&&Number(x[11])===0).length},null,2)+'\n');
 console.log('SEO evidence audit passed:',stats.records,'source keyword observations,',stats.uniqueTerms,'distinct phrases,',stats.indexCandidates,'index candidates.');
 console.log('Keyword review decisions:',JSON.stringify(stats.decisions));
-console.log('Numerical keyword evidence:',numericReport.length-1,'validated pages; low-KD eligible:',numericReport.slice(1).filter(x=>x[6]==='yes').length);
+console.log('Numerical keyword evidence:',numericReport.length-1,'validated pages; low-KD priority:',numericReport.slice(1).filter(x=>x[7]==='observed_low_kd_priority').length);
 const uncovered=pageReport.slice(1).filter(x=>x[1]==='yes'&&Number(x[2])===0).map(x=>x[0]);
 console.log('Index candidates without mapping evidence in submitted export:',uncovered.length,JSON.stringify(uncovered.slice(0,30)));
 console.log('Secondary ingredient intent evidence: '+secondaryFoodCount+' food pages with observed matching unit queries; editorial verification still required.');

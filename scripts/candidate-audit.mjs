@@ -93,8 +93,8 @@ for(const item of candidates){
   assert.ok(index.get('/').indexCandidate,'Primary homepage is not index eligible');
   decision='functional_page_noindex_primary_keyword_consolidated_to_home';
  }else if(item.url==='/cooking/grams-to-cups/1000-grams-to-cups/'){
-  assert.equal(eligible,false,'KD37 1000g must not auto-index');
-  decision='functional_page_noindex_unqualified_numeric_keyword';
+  assert.equal(eligible,true,'Reviewed 1000g page must not be blocked by KD');
+  decision='approved_index_observed_numeric_intent_higher_kd';
  }else if(editorialByUrl.has(item.url))decision=editorialByUrl.get(item.url).decision;
  else if(!eligible)decision='functional_support_page_noindex';
  else decision='candidate_for_index_with_existing_keyword_evidence_not_guaranteed_ranking';
@@ -146,7 +146,7 @@ for(const page of manifest.pages){
   observedScreenshot?'competitor_page_seen_keyword_gap':
   'no_direct_or_source_screenshot_keyword_evidence';
  const check=isTrust?'Check accuracy, useful navigation and non-duplicated trust content; not a traffic keyword proof':
-  highKd?'Find a genuinely relevant KD<=29 search intent or retain as a functional noindex support page':
+  highKd?'Prioritize lower-KD related phrases where useful; index eligibility depends on accurate independent page content':
   observedScreenshot?'Compare actual competitor page intent, useful functions and original content before editorial index approval':
   'Verify page-level demand and unique intent; keep functionality without assuming Google ranking potential';
  reviewBuckets[bucket]=(reviewBuckets[bucket]||0)+1;
@@ -156,8 +156,8 @@ for(const page of manifest.pages){
   feature,bucket,check,editorialCase.decision,editorialCase.rationale]);
 }
 assert.equal(indexGapReview.length-1,21,'All 21 original review cases must have final dispositions');
-assert.equal(editorial.decisions.filter(x=>x.decision==='approved-index').length,18,'18 source-limited index approvals expected');
-assert.equal(editorial.decisions.filter(x=>x.decision==='functional-noindex').length,3,'3 conservative noindex decisions expected');
+assert.equal(editorial.decisions.filter(x=>x.decision==='approved-index').length,21,'21 reviewed index approvals expected');
+assert.equal(editorial.decisions.filter(x=>x.decision==='functional-noindex').length,0,'No remaining noindex editorial cases');
 // This public-source-only line makes the 21 review cases traceable without downloading private CI artifacts.
 console.log('SEO_PENDING_21_START');
 for(const row of indexGapReview.slice(1))console.log(JSON.stringify({url:row[0],role:row[1],planId:row[2],keyword:row[3],volume:row[4],kd:row[5],screenshot:row[7],feature:row[9],bucket:row[10]}));
@@ -172,7 +172,7 @@ fs.mkdirSync(reportPath,{recursive:true});
 fs.writeFileSync(path.join(reportPath,'seo-76-candidate-decisions.csv'),'\ufeff'+output.map(r=>r.map(csvSafeCell).join(',')).join('\r\n')+'\r\n');
 fs.writeFileSync(path.join(reportPath,'seo-21-index-review.csv'),'\ufeff'+indexGapReview.map(r=>r.map(csvSafeCell).join(',')).join('\r\n')+'\r\n');
 fs.writeFileSync(path.join(reportPath,'seo-21-index-review-summary.json'),JSON.stringify({
- candidateCount:indexGapReview.length-1,reviewBuckets,editoriallyApproved:18,editoriallyNoindex:3,
+ candidateCount:indexGapReview.length-1,reviewBuckets,editoriallyApproved:21,editoriallyNoindex:0,
  note:'The 21 original evidence gaps now have source-limited final publication dispositions; this does not prove Google indexing, traffic, or SEO success.'
 },null,2)+'\n');
 const finalStatuses=candidates.map(c=>{
@@ -187,11 +187,11 @@ const finalStatuses=candidates.map(c=>{
   editorialRationale:editorialByUrl.get(c.url)?.rationale||null,
   note:'Publication eligibility only; not proof of Google indexing or traffic.'};
 });
-assert.equal(finalStatuses.filter(x=>x.status==='approved-index').length,58);
-assert.equal(finalStatuses.filter(x=>x.status==='functional-noindex').length,18);
+assert.equal(finalStatuses.filter(x=>x.status==='approved-index').length,75);
+assert.equal(finalStatuses.filter(x=>x.status==='functional-noindex').length,1);
 fs.writeFileSync(path.join(reportPath,'seo-76-final-publication-status.json'),JSON.stringify({
- repository:'garrison2025/Grams-to-Cups',productionDomain:'unconfirmed',
- totalPlannedRoutes:76,indexCandidatesFromPlan:58,functionalNoindexFromPlan:18,
+ repository:'garrison2025/Grams-to-Cups',productionDomain:'gramstocupscalculator.com',
+ totalPlannedRoutes:76,indexCandidatesFromPlan:75,functionalNoindexFromPlan:1,
  extraPages:['/','/about/','/privacy/','/contact/','/cooking/batch-converter/'],
  statuses:finalStatuses
 },null,2)+'\n');

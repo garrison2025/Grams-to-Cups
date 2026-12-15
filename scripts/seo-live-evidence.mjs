@@ -13,6 +13,6 @@ export function pageEvidence(route,response,html){
 }
 export function liveEvidence(origin,pages,locations){
  const listed=new Set(locations),rows=[...pages.values()].map(p=>({...p,sitemap_listed:listed.has(origin+p.route)})).sort((a,b)=>a.route.localeCompare(b.route));
- const complete=origin==='https://gramstocupscalculator.com'&&locations.length===62&&listed.size===62&&rows.length===62&&rows.every(p=>p.http_status===200&&p.final_url===origin+p.route&&p.canonical.length===1&&p.canonical[0]===origin+p.route&&p.robots_meta.length&&!p.robots_meta.some(x=>/\bnoindex\b/i.test(x))&&p.sitemap_listed);
- return {kind:'seo-live',production:origin,status:complete?'PASS':'PARTIAL',pages:rows,scope:'Completed existing production smoke audit; all 62 approved URLs; deployment revision not established; not actual indexing'};
+ const complete=origin==='https://gramstocupscalculator.com'&&locations.length===80&&listed.size===80&&rows.length===80&&rows.every(p=>p.http_status===200&&p.final_url===origin+p.route&&p.canonical.length===1&&p.canonical[0]===origin+p.route&&p.robots_meta.length&&!p.robots_meta.some(x=>/\bnoindex\b/i.test(x))&&p.sitemap_listed);
+ return {kind:'seo-live',production:origin,status:complete?'PASS':'PARTIAL',pages:rows,scope:'Completed existing production smoke audit; all 80 approved URLs; deployment revision not established; not actual indexing'};
 }

@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {pageEvidence,liveEvidence} from '../scripts/seo-live-evidence.mjs';
-const origin='https://gramstocupscalculator.com',routes=Array.from({length:62},(_,i)=>i?'/tool-'+i+'/':'/');
+const origin='https://gramstocupscalculator.com',routes=Array.from({length:80},(_,i)=>i?'/tool-'+i+'/':'/');
 const rows=new Map(routes.map(p=>[p,pageEvidence(p,{status:200,url:origin+p,headers:new Headers()},'<title>Tool</title><h1>Tool</h1><meta name="robots" content="index,follow"><link rel="canonical" href="'+origin+p+'">')]));
 const locations=routes.map(p=>origin+p);
 test('complete approved scope only',()=>{assert.equal(liveEvidence(origin,rows,locations).status,'PASS');assert.equal(liveEvidence(origin,new Map(),locations).status,'PARTIAL');});

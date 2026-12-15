@@ -1,7 +1,7 @@
 {
   "policy": "Grams-to-Cups independent site. Source: 2026-11-22 plan Appendix A + local source-backed features + partial US competitor-page evidence. Editorial decisions are about indexing eligibility, not rankings.",
   "externalKeywordSampleCoverage": "partial: 2300 exported Semrush rows, not full keyword database; page screenshot estimates do not prove specific-keyword ranking or future site traffic",
-  "status": "final source-limited editorial disposition for 21 previously pending routes",
+  "status": "2026-12-16 re-review: 21 approved for indexing based on independent usefulness and source accuracy; keyword evidence remains partial",
   "decisions": [
     {
       "url": "/cooking/",
@@ -17,9 +17,9 @@
     },
     {
       "url": "/cooking/tablespoons-to-grams/",
-      "decision": "functional-noindex",
-      "basis": "high_kd",
-      "rationale": "Plan primary keyword KD31 exceeds the project's KD≤29 preference. Keep accurate ingredient-aware conversion, omit independent index entry until supported lower-KD demand is verified."
+      "decision": "approved-index",
+      "basis": "independent_conversion",
+      "rationale": "Ingredient-aware reverse conversion has a separate user task, cited measurement and static answer. Original KD31 is search priority evidence only."
     },
     {
       "url": "/cooking/tablespoons-to-ml/",
@@ -35,9 +35,9 @@
     },
     {
       "url": "/cooking/ingredients/almond-flour/",
-      "decision": "functional-noindex",
-      "basis": "source_state_mismatch",
-      "rationale": "Available weight reference specifically describes toasted almond flour; broad target query does not establish the same state. Keep the explicitly labeled tool and reference, do not index a broader unverified claim."
+      "decision": "approved-index",
+      "basis": "source_state_verified",
+      "rationale": "Original chart lists both toasted almond flour and almond flour at 96 g per cup and almond meal at 84 g per cup. The tool explicitly uses the toasted entry and the page distinguishes meal."
     },
     {
       "url": "/cooking/ingredients/brown-sugar-packed/",
@@ -59,9 +59,9 @@
     },
     {
       "url": "/cooking/ingredients/water/",
-      "decision": "functional-noindex",
-      "basis": "high_kd",
-      "rationale": "Plan primary keyword KD47, without an observed qualified lower-KD intent; water reference remains available in the converter and ingredient directory."
+      "decision": "approved-index",
+      "basis": "distinct_measurement_methods",
+      "rationale": "Separate cited 227 g recipe reference and approximately 236.6 g physical-capacity result per US cup, with a selectable mode and explicit assumptions. Original KD47 is a priority signal only."
     },
     {
       "url": "/cooking/ingredients/long-grain-rice-dry/",

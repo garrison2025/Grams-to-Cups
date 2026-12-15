@@ -1,6 +1,6 @@
 # SEO / GEO production crawl acceptance
 
-Production: https://gramstocupscalculator.com. Keep 81 routes / 62 index candidates. No paid service.
+Production: https://gramstocupscalculator.com. Keep 81 routes / 80 index candidates. No paid service.
 
 The live release workflow runs once a month (first day UTC) and can be run manually. It also runs against current production when the crawl-audit implementation is changed in a PR. It checks every manifest route against its expected index state, canonical and status, compares exact sitemap URLs and probes Googlebot, bingbot, OAI-SearchBot, Claude-SearchBot and PerplexityBot. UA probes originate from GitHub Actions, not genuine verified crawler IPs; false blocks are possible and a pass is not proof of indexing or AI citations.
 

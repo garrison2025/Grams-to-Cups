@@ -58,9 +58,7 @@ await inspect('/contact/');
 await inspect('/cooking/ingredients/all-purpose-flour/');
 await inspect('/cooking/grams-to-cups/100-grams-to-cups/');
 await inspect('/cooking/grams-to-cups/',{indexed:false});
-await inspect('/cooking/batch-converter/',{indexed:false});
-await inspect('/cooking/grams-to-cups/1000-grams-to-cups/',{indexed:false});
-for(const route of ['/cooking/tablespoons-to-grams/','/cooking/ingredients/almond-flour/','/cooking/ingredients/water/'])await inspect(route,{indexed:false});
+for(const route of ['/cooking/batch-converter/','/cooking/grams-to-cups/1000-grams-to-cups/','/cooking/tablespoons-to-grams/','/cooking/ingredients/almond-flour/','/cooking/ingredients/water/'])await inspect(route);
 for(const item of ['/assets/app.js','/assets/core.mjs','/assets/ingredients.json','/assets/styles.css','/favicon.svg']){
  const {response,body}=await fetchText(item);
  demand(response,200,item);
@@ -77,10 +75,10 @@ if(approved){
  const {response,body}=await fetchText('/sitemap.xml');
  demand(response,200,'/sitemap.xml');
  const locs=[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
- assert.equal(locs.length,62,'Production sitemap should contain 62 approved index URLs');
- assert.equal(new Set(locs).size,62,'Duplicate sitemap URLs');
+ assert.equal(locs.length,80,'Production sitemap should contain 80 approved index URLs');
+ assert.equal(new Set(locs).size,80,'Duplicate sitemap URLs');
  assert.ok(locs.every(x=>x.startsWith(origin+'/')),'Sitemap contains a different hostname');
- assert.ok(!locs.some(x=>['/cooking/grams-to-cups/','/cooking/batch-converter/','/cooking/tablespoons-to-grams/','/cooking/ingredients/almond-flour/','/cooking/ingredients/water/'].some(y=>x.endsWith(y))||x.includes('1000-grams-to-cups')),'Noindex pages leaked into sitemap');
+ assert.ok(!locs.includes(origin+'/cooking/grams-to-cups/'),'Duplicate primary tool leaked into sitemap');
  checks.push('/sitemap.xml');
  const {response:manifestResponse,body:manifestBody}=await fetchText('/site-manifest.json');
  demand(manifestResponse,200,'/site-manifest.json');
@@ -88,6 +86,7 @@ if(approved){
  assert.equal(manifest.origin,origin);
  assert.equal(manifest.publicIndex,true);
  assert.equal(manifest.pages.length,81);
+ assert.deepEqual(manifest.pages.filter(p=>!p.indexCandidate).map(p=>p.url),['/cooking/grams-to-cups/']);
  const candidates=manifest.pages.filter(p=>p.indexCandidate).map(p=>origin+p.url);
  assert.deepEqual([...locs].sort(),[...candidates].sort(),'Sitemap and manifest disagree');
  seoLocations=locs;
